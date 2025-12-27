@@ -1,0 +1,32 @@
+@import "tailwindcss";
+*{
+    direction: rtl;
+    font-family: 'IRANSansX';
+}
+@font-face {
+    font-family: "IRANSansX";
+    src: url("../fonts/A-Iranian-Sans/IRANSans.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "IRANSansX-light";
+    src: url("../fonts/A-Iranian-Sans/IRANSans-UltraLight.ttf") format("truetype");
+}
+/* Animation Logic */
+.toggle-label {
+  transition: background-color 0.3s ease;
+}
+
+.toggle-dot {
+  top: 2px;
+  right: 2px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.toggle-checkbox:checked + .toggle-label {
+  background-color: #5677ff;
+}
+
+.toggle-checkbox:checked + .toggle-label .toggle-dot {
+  transform: translateX(-24px); /* جابه‌جایی در حالت RTL */
+}
