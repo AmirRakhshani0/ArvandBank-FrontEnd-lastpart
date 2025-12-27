@@ -89,12 +89,15 @@ function SideBar() {
       </div>
 
       {/* Loan */}
-      <div className="mb-2 h-[2.5rem]">
-        <button className="flex h-[2.5rem] w-full items-center space-x-2 space-x-reverse px-4 py-2 hover:bg-gray-100 rounded-lg text-sm font-light">
-          <img src="images/svg-icons/Vector-4.svg" alt="مدیریت وام" className="h-4 w-4 shrink-0" />
-          {!isCollapsed && <span className="pr-[5px] text-xs">مدیریت وام</span>}
-        </button>
-      </div>
+ <div className="mb-2 h-[2.5rem]">
+  <button 
+    onClick={() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })}
+    className="flex h-[2.5rem] w-full items-center space-x-2 space-x-reverse px-4 py-2 hover:bg-gray-100 rounded-lg text-sm font-light"
+  >
+    <img src="images/svg-icons/Vector-4.svg" alt="مدیریت وام" className="h-4 w-4 shrink-0" />
+    {!isCollapsed && <span className="pr-[5px] text-xs">مدیریت وام</span>}
+  </button>
+</div>
 
       {/* Settings Menu */}
       <div className="mb-2">
