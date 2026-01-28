@@ -49,12 +49,12 @@ const NotificationPage = () => {
   };
 
   return (
-    <div className="p-4 md:p-8  min-h-screen" dir="rtl" style={{ fontFamily: 'Vazirmatn, sans-serif' }}>
-      <div className="max-w-5xl mx-auto bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+    <div className="p-4 md:p-8 min-h-screen transition-colors duration-300" dir="rtl" style={{ fontFamily: 'Vazirmatn, sans-serif' }}>
+      <div className="max-w-5xl mx-auto bg-white dark:bg-gray-900 rounded-3xl shadow-sm border border-gray-100 dark:border-white dark:border-2 overflow-hidden transition-all">
         
         {/* Header */}
-        <div className="p-6 flex justify-between items-center border-b border-gray-50">
-          <div className="flex items-center gap-2 text-[#2d3748]">
+        <div className="p-6 flex justify-between items-center border-b border-gray-50 dark:border-white/20">
+          <div className="flex items-center gap-2 text-[#2d3748] dark:text-white">
             <span className="text-xl font-bold">مدیریت اعلان</span>
           </div>
         </div>
@@ -66,12 +66,12 @@ const NotificationPage = () => {
           <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
 
           <div className="w-full md:w-3/4 p-8 space-y-12">
-            <div className="min-h-[350px] space-y-18 transition-all">
+            <div className="min-h-[350px] space-y-12 transition-all">
               {renderContent()}
             </div>
 
-            <div className="flex justify-center pt-8 border-t border-gray-50">
-              <button className="w-full md:w-auto bg-[#5677ff] hover:bg-blue-700 text-white font-bold py-3 px-20 rounded-xl transition-all active:scale-95 shadow-lg shadow-blue-100">
+            <div className="flex justify-center pt-8 border-t border-gray-50 dark:border-white/20">
+              <button className="w-full md:w-auto bg-[#5677ff] dark:bg-gray-700 hover:bg-blue-700 dark:hover:bg-gray-600 text-white font-bold py-3 px-20 rounded-xl transition-all active:scale-95 shadow-lg dark:border-white dark:border-2">
                 ذخیره تنظیمات
               </button>
             </div>

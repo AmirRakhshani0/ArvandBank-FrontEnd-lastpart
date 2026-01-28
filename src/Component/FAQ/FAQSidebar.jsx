@@ -19,14 +19,14 @@ function FAQSidebar({ currentCategory, onChangeCategory }) {
           className={`
             relative w-full text-right pr-6 py-2 transition-all
             ${currentCategory === cat.key
-              ? "text-blue-600 font-bold"
-              : "text-gray-500 hover:text-blue-600"}
+              ? "text-blue-600 dark:text-white font-bold"
+              : "text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-white"}
           `}
         >
           {cat.label}
-          {/* خط آبی که به مرز سمت راست باکس می‌چسبد */}
+          {/* خط شاخص سمت راست */}
           {currentCategory === cat.key && (
-            <span className="absolute right-[-24px] md:right-[-32px] top-0 h-full w-1.5 bg-blue-600 rounded-l-full"></span>
+            <span className="absolute right-[-32px] top-0 h-full w-1.5 bg-blue-600 dark:bg-white rounded-l-full"></span>
           )}
         </button>
       ))}

@@ -1,15 +1,17 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import Input from "../common/Input";
 import RememberMe from "./RememberMe";
+import LoadingPage from "../../pages/Loading";
+
 
 const LoginForm = ({ setIsAuthenticated }) => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  
+
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -22,9 +24,9 @@ const LoginForm = ({ setIsAuthenticated }) => {
         username: username,
         password: password,
       }, {
-        headers: { 
+        headers: {
           'Accept': 'application/json',
-          'Content-Type': 'application/json' 
+          'Content-Type': 'application/json'
         }
       });
 
@@ -34,7 +36,7 @@ const LoginForm = ({ setIsAuthenticated }) => {
       // ۱. ذخیره توکن در حافظه مرورگر
       // توجه: اگر در کنسول دیدی نام فیلد چیزی جز access_token است، اینجا را اصلاح کن
       const token = response.data.access_token;
-      
+
       if (token) {
         localStorage.setItem("user_token", token);
 
@@ -48,7 +50,7 @@ const LoginForm = ({ setIsAuthenticated }) => {
       } else {
         setErrorMessage("توکنی از سرور دریافت نشد.");
       }
-      
+
     } catch (err) {
       console.error("خطای ورود:", err.response);
       // مدیریت خطاها (نام کاربری اشتباه، سرور خاموش و ...)
@@ -56,7 +58,12 @@ const LoginForm = ({ setIsAuthenticated }) => {
     } finally {
       setLoading(false);
     }
+    
+   
   };
+   if(loading){
+      return <LoadingPage />;
+    }
 
   return (
     <div className="bg-white p-8 rounded-lg shadow-md w-96 relative z-10">
@@ -64,8 +71,8 @@ const LoginForm = ({ setIsAuthenticated }) => {
         <div className="text-center">
           <img src="/images/Logo.png" className="h-10 mx-auto mb-4" alt="Logo" />
           <p className="text-xs font-bold text-indigo-800 custom-font">
-             مشتری گرامی در صورت بروز مشکل در هنگام ورود به نت بانک خواهشمند است
-             حافظه نهان مرورگر خود را پاک نمایید
+            مشتری گرامی در صورت بروز مشکل در هنگام ورود به نت بانک خواهشمند است
+            حافظه نهان مرورگر خود را پاک نمایید
           </p>
         </div>
 
@@ -76,15 +83,15 @@ const LoginForm = ({ setIsAuthenticated }) => {
           </div>
         )}
 
-        <Input 
-          type="text" 
-          placeholder="نام کاربری" 
+        <Input
+          type="text"
+          placeholder="نام کاربری"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
         />
-        <Input 
-          type="password" 
-          placeholder="کلمه عبور" 
+        <Input
+          type="password"
+          placeholder="کلمه عبور"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
@@ -106,9 +113,8 @@ const LoginForm = ({ setIsAuthenticated }) => {
         <button
           type="submit"
           disabled={loading}
-          className={`w-full text-xs py-2 rounded-md text-white transition-all ${
-            loading ? 'bg-gray-400 cursor-not-allowed' : 'bg-indigo-500 hover:bg-indigo-700'
-          }`}
+          className={`w-full text-xs py-2 rounded-md text-white transition-all ${loading ? 'bg-gray-400 cursor-not-allowed' : 'bg-indigo-500 hover:bg-indigo-700'
+            }`}
         >
           {loading ? "در حال بررسی..." : "ورود"}
         </button>
@@ -118,6 +124,12 @@ const LoginForm = ({ setIsAuthenticated }) => {
         <a href="#" className="hover:text-indigo-800">
           نیاز به راهنمایی دارید؟
         </a>
+      </div>
+
+      <div className="mt-3 text-center text-sm font-bold text-gray-600">
+        <Link to="/SingUp" className="hover:text-indigo-800">
+          ایجاد حساب
+        </Link>
       </div>
     </div>
   );

@@ -3,10 +3,10 @@ import React from 'react'
 const BankStatement = () => {
   return (
     <>
-      <div dir="ltr" className="flex flex-col w-full">
+      <div dir="ltr" className="flex flex-col w-full ">
         {/* خلاصه کارکرد */}
-        <div className="bg-white w-[350px] border rounded-xl p-6 space-y-4 text-xs font-sans text-gray-700 mb-8">
-          <h2 className="text-right font-semibold text-gray-800">خلاصه کارکرد</h2>
+        <div className="dark:bg-gray-900 dark:border-white dark:text-white bg-white w-[350px] border rounded-xl p-6 space-y-4 text-xs font-sans text-gray-700 mb-8">
+          <h2 className="text-right font-semibold text-gray-800 dark:bg-gray-900 dark:border-white dark:text-white">خلاصه کارکرد</h2>
 
           <div className="flex justify-between items-center">
             <span>۱۲۰٬۰۰۰٬۰۰۰ ریال</span>

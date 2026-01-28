@@ -1,31 +1,39 @@
+import React from 'react';
+
 export default function AmountInput() {
   return (
-    <>
-      <div className="w-[100%] h-[5rem] pr-5 pl-5 pt-7 flex flex-row justify-start items-center gap-30">
-        <h1>مبلغ انتقال</h1>
-        <input
-          type="text"
-          inputMode="numeric"
-          className="w-[20rem] h-[3rem] border-2 border-gray-300 rounded-[10px] px-3 text-left placeholder:text-right"
-          placeholder="مبلغ واریزی"
-        />
-      </div>
-
-      <div className="w-full h-[5rem] pr-5 pl-5 pt-7 flex flex-row justify-between items-center">
-        <h1>شرح مبدا</h1>
-        <div className="flex gap-7.5">
-          <input className="w-[20rem] h-[3rem] border-2 border-gray-300 rounded-[10px] px-3" placeholder="توضیحات(اختیاری)" />
-          <i className="bi bi-exclamation-circle-fill text-blue-700 text-2xl"></i>
+    <div className="w-full px-5 py-6 space-y-6">
+      {/* ردیف مبلغ */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <h1 className="text-sm font-bold text-gray-700 dark:text-white">مبلغ انتقال</h1>
+        <div className="relative">
+          <input
+            type="text"
+            inputMode="numeric"
+            className="w-full md:w-[22rem] h-12 border-2 border-gray-200 dark:border-white dark:bg-gray-800 rounded-xl px-4 text-left font-mono text-lg focus:border-blue-500 outline-none dark:text-white transition-all"
+            placeholder="0"
+          />
+          <span className="absolute right-4 top-3 text-xs text-gray-400">ریال</span>
         </div>
       </div>
 
-      <div className="w-full h-[5rem] pr-5 pl-5 pt-7 flex flex-row justify-between items-center">
-        <h1>شرح مقصد</h1>
-        <div className="flex gap-7.5">
-          <input className="w-[20rem] h-[3rem] border-2 border-gray-300 rounded-[10px] px-3" placeholder="توضیحات(اختیاری)" />
-          <i className="bi bi-exclamation-circle-fill text-blue-700 text-2xl"></i>
+      {/* ردیف شرح مبدا و مقصد */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="space-y-2">
+          <label className="text-xs font-bold text-gray-500 dark:text-gray-400 mr-2">شرح مبدا</label>
+          <div className="relative">
+            <input className="w-full h-12 border-2 border-gray-100 dark:border-white/20 dark:bg-gray-800 rounded-xl px-3 text-sm focus:border-blue-400 outline-none dark:text-white" placeholder="بابت..." />
+            <i className="bi bi-info-circle absolute left-3 top-3 text-blue-500"></i>
+          </div>
+        </div>
+        <div className="space-y-2">
+          <label className="text-xs font-bold text-gray-500 dark:text-gray-400 mr-2">شرح مقصد</label>
+          <div className="relative">
+            <input className="w-full h-12 border-2 border-gray-100 dark:border-white/20 dark:bg-gray-800 rounded-xl px-3 text-sm focus:border-blue-400 outline-none dark:text-white" placeholder="بابت..." />
+            <i className="bi bi-info-circle absolute left-3 top-3 text-blue-500"></i>
+          </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }
